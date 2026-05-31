@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مرتضى ❤️ نرجس</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --neon-blue:#00cfff;--neon-pink:#ff5fa0;--gold:#ffd700;
+  --bg:#07001a;--card:rgba(255,255,255,0.04);
+}
+body{
+  font-family:'Cairo',sans-serif;background:var(--bg);
+  min-height:100vh;overflow-x:hidden;color:#fff;
+  display:flex;flex-direction:column;align-items:center;
+}
+
+/* ── STARS ── */
+#cvs{position:fixed;inset:0;z-index:0;pointer-events:none}
+
+/* ── LAYOUT ── */
+.wrap{position:relative;z-index:10;width:100%;max-width:700px;padding:16px 12px 90px}
+
+/* ── TITLE ── */
+.title{text-align:center;padding:18px 0 10px;font-size:clamp(1.6rem,5vw,2.6rem);font-weight:900;
+  background:linear-gradient(120deg,#ff5fa0,#ffd700,#00cfff);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  filter:drop-shadow(0 0 18px #ff5fa0);letter-spacing:2px}
+
+/* ── PROGRESS ── */
+.prog-bar{display:flex;justify-content:center;gap:10px;margin:10px 0 18px;flex-wrap:wrap}
+.prog-dot{width:14px;height:14px;border-radius:50%;background:rgba(255,255,255,0.15);
+  border:2px solid rgba(255,255,255,0.2);transition:all .4s;position:relative}
+.prog-dot.active{background:var(--neon-pink);border-color:var(--neon-pink);
+  box-shadow:0 0 12px var(--neon-pink)}
+.prog-dot.done{background:var(--gold);border-color:var(--gold);
+  box-shadow:0 0 10px var(--gold)}
+
+/* ── SCENE ── */
+.scene{display:flex;justify-content:center;align-items:flex-end;gap:30px;
+  min-height:230px;margin-bottom:8px;position:relative}
+
+/* ── CHARACTER ── */
+.char-wrap{display:flex;flex-direction:column;align-items:center;gap:4px;position:relative}
+.char-label{font-size:.85rem;font-weight:700;letter-spacing:2px}
+.char-label.m{color:var(--neon-blue);text-shadow:0 0 10px var(--neon-blue)}
+.char-label.n{color:var(--neon-pink);text-shadow:0 0 10px var(--neon-pink)}
+
+/* bubble */
+.bubble{
+  position:absolute;top:-68px;left:50%;transform:translateX(-50%);
+  background:#fff;color:#222;border-radius:16px;padding:8px 14px;
+  font-size:1rem;font-weight:700;white-space:nowrap;
+  box-shadow:0 4px 20px rgba(0,0,0,.4);opacity:0;
+  transition:opacity .4s,top .4s;pointer-events:none;z-index:20;
+  max-width:180px;text-align:center;line-height:1.4
+}
+.bubble::after{content:'';position:absolute;bottom:-9px;left:50%;transform:translateX(-50%);
+  border:9px solid transparent;border-top-color:#fff;border-bottom:none}
+.bubble.show{opacity:1;top:-80px}
+
+/* SVG chars */
+.char-svg{width:110px;height:190px;filter:drop-shadow(0 0 14px currentColor);
+  transition:transform .3s;cursor:default}
+.char-svg.m{color:var(--neon-blue)}
+.char-svg.n{color:var(--neon-pink)}
+.char-svg.bounce{animation:bounce .5s ease}
+@keyframes bounce{0%,100%{transform:translateY(0)}40%{transform:translateY(-18px)}70%{transform:translateY(-8px)}}
+.char-svg.shake{animation:shake .4s ease}
+@keyframes shake{0%,100%{transform:rotate(0)}25%{transform:rotate(-6deg)}75%{transform:rotate(6deg)}}
+
+/* hearts bridge */
+.hbridge{display:flex;flex-direction:column;align-items:center;gap:6px;padding-bottom:20px}
+.hb{font-size:1.6rem;animation:hbeat 1.2s ease-in-out infinite}
+.hb:nth-child(2){animation-delay:.2s;font-size:2.2rem}
+.hb:nth-child(3){animation-delay:.4s}
+@keyframes hbeat{0%,100%{transform:scale(1)}40%{transform:scale(1.35)}70%{transform:scale(.95)}}
+
+/* ── CARD ── */
+.card{
+  background:linear-gradient(135deg,rgba(0,207,255,.07),rgba(255,95,160,.08));
+  border:1.5px solid rgba(255,255,255,.1);border-radius:28px;
+  padding:28px 28px 24px;margin:0 4px;
+  backdrop-filter:blur(18px);
+  box-shadow:0 16px 50px rgba(255,95,160,.15),inset 0 1px 0 rgba(255,255,255,.08)
+}
+.msg{font-size:1.15rem;line-height:1.9;text-align:center;color:#f0e6ff;margin-bottom:20px;
+  min-height:60px}
+.emojis{text-align:center;font-size:1.8rem;letter-spacing:6px;margin-bottom:16px;
+  animation:fadeIn .6s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* ── BUTTONS ── */
+.btns{display:flex;justify-content:center;gap:14px;flex-wrap:wrap}
+.btn{
+  border:none;border-radius:18px;padding:13px 32px;
+  font-family:'Cairo',sans-serif;font-size:1.05rem;font-weight:700;
+  cursor:pointer;transition:all .25s;letter-spacing:1px;position:relative
+}
+.btn-yes{
+  background:linear-gradient(135deg,#ff5fa0,#9b59b6);color:#fff;
+  box-shadow:0 8px 24px rgba(255,95,160,.45);animation:pulsebtn 1.6s ease infinite
+}
+@keyframes pulsebtn{0%,100%{box-shadow:0 8px 24px rgba(255,95,160,.45)}
+  50%{box-shadow:0 8px 36px rgba(255,95,160,.75),0 0 50px rgba(155,89,182,.3)}}
+.btn-yes:hover{transform:scale(1.07) translateY(-3px)}
+.btn-no{
+  background:rgba(255,255,255,.08);color:#ccc;
+  border:1.5px solid rgba(255,255,255,.15);
+  transition:all .15s;user-select:none
+}
+.btn-next{
+  background:linear-gradient(135deg,#00cfff,#0077aa);color:#fff;
+  box-shadow:0 8px 24px rgba(0,207,255,.35);margin-top:6px
+}
+.btn-next:hover{transform:scale(1.06)}
+
+/* ── FINAL ── */
+.final{text-align:center;padding:10px 0}
+.final-emoji{font-size:5rem;animation:pop .6s ease}
+@keyframes pop{from{transform:scale(0)}60%{transform:scale(1.3)}to{transform:scale(1)}}
+.final-title{font-size:2rem;font-weight:900;
+  background:linear-gradient(120deg,#ff5fa0,#ffd700,#00cfff);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  margin:10px 0;filter:drop-shadow(0 0 12px #ff5fa0)}
+.final-msg{font-size:1.05rem;color:#ffcce8;line-height:2;margin:8px 0 20px}
+.final-chars{display:flex;justify-content:center;gap:24px;margin:14px 0}
+
+/* ── CONFETTI ── */
+.conf{position:fixed;pointer-events:none;z-index:999;font-size:1.4rem;
+  animation:conffall linear forwards}
+@keyframes conffall{0%{transform:translateY(-20px) rotate(0deg);opacity:1}
+  100%{transform:translateY(110vh) rotate(720deg);opacity:0}}
+
+/* ── TICKER ── */
+.ticker{position:fixed;bottom:0;left:0;right:0;z-index:30;
+  background:linear-gradient(90deg,rgba(255,95,160,.18),rgba(0,207,255,.14));
+  border-top:1px solid rgba(255,255,255,.1);backdrop-filter:blur(12px);
+  padding:9px 0;overflow:hidden}
+.ttrack{display:flex;gap:50px;animation:tick 25s linear infinite;white-space:nowrap}
+.tmsg{color:#ffb3d9;font-size:.9rem}
+.tmsg b{color:#00cfff}
+@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+@media(max-width:480px){
+  .char-svg{width:85px;height:150px}
+  .scene{gap:14px;min-height:180px}
+  .card{padding:20px 14px}
+  .msg{font-size:1rem}
+}
+</style>
+</head>
+<body>
+<canvas id="cvs"></canvas>
+
+<div class="wrap">
+  <div class="title">💖 مرتضى ونرجس 💖</div>
+
+  <!-- Progress dots -->
+  <div class="prog-bar" id="progBar"></div>
+
+  <!-- Scene -->
+  <div class="scene">
+    <!-- Mortada -->
+    <div class="char-wrap" id="mWrap">
+      <div class="bubble" id="mBubble"></div>
+      <svg class="char-svg m" id="mSvg" viewBox="0 0 110 190" fill="none">
+        <!-- legs -->
+        <rect x="30" y="148" width="20" height="38" rx="9" fill="#0088bb"/>
+        <rect x="60" y="148" width="20" height="38" rx="9" fill="#0088bb"/>
+        <!-- shoes -->
+        <ellipse cx="40" cy="186" rx="14" ry="6" fill="#004466"/>
+        <ellipse cx="70" cy="186" rx="14" ry="6" fill="#004466"/>
+        <!-- body -->
+        <rect x="22" y="88" width="66" height="68" rx="18" fill="#0099cc"/>
+        <rect x="24" y="90" width="30" height="30" rx="6" fill="#00b5ef" opacity=".35"/>
+        <!-- arms -->
+        <rect x="4" y="92" width="20" height="52" rx="10" fill="#0099cc"/>
+        <rect x="86" y="92" width="20" height="52" rx="10" fill="#0099cc"/>
+        <!-- neck -->
+        <rect x="44" y="78" width="22" height="16" rx="6" fill="#ffe0b8"/>
+        <!-- head -->
+        <ellipse cx="55" cy="60" rx="38" ry="40" fill="#ffe0b8"/>
+        <!-- hair -->
+        <ellipse cx="55" cy="28" rx="36" ry="22" fill="#1a0a00"/>
+        <rect x="19" y="22" width="14" height="30" rx="7" fill="#1a0a00"/>
+        <rect x="77" y="22" width="14" height="30" rx="7" fill="#1a0a00"/>
+        <!-- eyes -->
+        <ellipse id="mEyeL" cx="40" cy="60" rx="9" ry="11" fill="#00cfff"/>
+        <ellipse cx="40" cy="59" rx="5" ry="6" fill="#004466"/>
+        <circle cx="42" cy="56" r="2.5" fill="white"/>
+        <ellipse id="mEyeR" cx="70" cy="60" rx="9" ry="11" fill="#00cfff"/>
+        <ellipse cx="70" cy="59" rx="5" ry="6" fill="#004466"/>
+        <circle cx="72" cy="56" r="2.5" fill="white"/>
+        <!-- blush -->
+        <ellipse id="mBlushL" cx="28" cy="68" rx="9" ry="5" fill="#ff8cb0" opacity="0"/>
+        <ellipse id="mBlushR" cx="82" cy="68" rx="9" ry="5" fill="#ff8cb0" opacity="0"/>
+        <!-- mouth -->
+        <g id="mMouth">
+          <path d="M46 74 Q55 80 64 74" stroke="#c0392b" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+        </g>
+        <!-- neon glow outline -->
+        <ellipse cx="55" cy="60" rx="38" ry="40" stroke="#00cfff" stroke-width="1.5" fill="none" opacity=".3"/>
+      </svg>
+      <div class="char-label m">💙 مرتضى</div>
+    </div>
+
+    <!-- Hearts -->
+    <div class="hbridge">
+      <div class="hb">💗</div><div class="hb">💖</div><div class="hb">💗</div>
+    </div>
+
+    <!-- Narjes -->
+    <div class="char-wrap" id="nWrap">
+      <div class="bubble" id="nBubble"></div>
+      <svg class="char-svg n" id="nSvg" viewBox="0 0 110 190" fill="none">
+        <!-- legs -->
+        <rect x="30" y="148" width="20" height="32" rx="9" fill="#cc1a6e"/>
+        <rect x="60" y="148" width="20" height="32" rx="9" fill="#cc1a6e"/>
+        <!-- shoes -->
+        <ellipse cx="40" cy="180" rx="14" ry="7" fill="#ff5fa0"/>
+        <ellipse cx="70" cy="180" rx="14" ry="7" fill="#ff5fa0"/>
+        <!-- skirt -->
+        <path d="M20 130 Q55 155 90 130 L88 156 Q55 172 22 156 Z" fill="#e91e8c"/>
+        <!-- body -->
+        <rect x="24" y="88" width="62" height="52" rx="16" fill="#ff5fa0"/>
+        <rect x="26" y="90" width="26" height="24" rx="5" fill="#ff85bc" opacity=".35"/>
+        <!-- arms -->
+        <rect x="5" y="92" width="20" height="46" rx="10" fill="#ff5fa0"/>
+        <rect x="85" y="92" width="20" height="46" rx="10" fill="#ff5fa0"/>
+        <!-- neck -->
+        <rect x="44" y="78" width="22" height="16" rx="6" fill="#ffe0c8"/>
+        <!-- head -->
+        <ellipse cx="55" cy="58" rx="38" ry="40" fill="#ffe0c8"/>
+        <!-- hair top -->
+        <ellipse cx="55" cy="26" rx="39" ry="24" fill="#4a003a"/>
+        <rect x="17" y="20" width="14" height="55" rx="7" fill="#4a003a"/>
+        <rect x="79" y="20" width="14" height="55" rx="7" fill="#4a003a"/>
+        <!-- hair band -->
+        <ellipse cx="55" cy="22" rx="20" ry="6" fill="#ff5fa0" opacity=".7"/>
+        <circle cx="55" cy="16" r="8" fill="#ff5fa0"/>
+        <!-- eyes -->
+        <ellipse id="nEyeL" cx="40" cy="58" rx="9" ry="11" fill="#ff5fa0"/>
+        <ellipse cx="40" cy="57" rx="5" ry="6" fill="#6b0047"/>
+        <circle cx="42" cy="54" r="2.5" fill="white"/>
+        <ellipse id="nEyeR" cx="70" cy="58" rx="9" ry="11" fill="#ff5fa0"/>
+        <ellipse cx="70" cy="57" rx="5" ry="6" fill="#6b0047"/>
+        <circle cx="72" cy="54" r="2.5" fill="white"/>
+        <!-- lashes -->
+        <line x1="33" y1="49" x2="30" y2="44" stroke="#4a003a" stroke-width="1.5"/>
+        <line x1="38" y1="47" x2="37" y2="42" stroke="#4a003a" stroke-width="1.5"/>
+        <line x1="43" y1="47" x2="44" y2="42" stroke="#4a003a" stroke-width="1.5"/>
+        <line x1="63" y1="47" x2="62" y2="42" stroke="#4a003a" stroke-width="1.5"/>
+        <line x1="68" y1="47" x2="69" y2="42" stroke="#4a003a" stroke-width="1.5"/>
+        <line x1="73" y1="49" x2="76" y2="44" stroke="#4a003a" stroke-width="1.5"/>
+        <!-- blush -->
+        <ellipse id="nBlushL" cx="28" cy="67" rx="9" ry="5" fill="#ff5fa0" opacity="0"/>
+        <ellipse id="nBlushR" cx="82" cy="67" rx="9" ry="5" fill="#ff5fa0" opacity="0"/>
+        <!-- mouth -->
+        <g id="nMouth">
+          <path d="M46 72 Q55 78 64 72" stroke="#c0392b" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+        </g>
+        <!-- glow -->
+        <ellipse cx="55" cy="58" rx="38" ry="40" stroke="#ff5fa0" stroke-width="1.5" fill="none" opacity=".3"/>
+      </svg>
+      <div class="char-label n">💗 نرجس</div>
+    </div>
+  </div>
+
+  <!-- Card -->
+  <div class="card" id="card">
+    <div class="emojis" id="emojis"></div>
+    <div class="msg" id="msg"></div>
+    <div class="btns" id="btns"></div>
+  </div>
+</div>
+
+<!-- Ticker -->
+<div class="ticker">
+  <div class="ttrack">
+    <span class="tmsg">💕 مرتضى ونرجس ♾️ حب أبدي</span>
+    <span class="tmsg">🌹 أنتِ نجمتي يا نرجس</span>
+    <span class="tmsg"><b>مرتضى</b> = قلبي كله 💙</span>
+    <span class="tmsg">🌙 تحت ضوء القمر وعدتكِ</span>
+    <span class="tmsg">✨ كل نجمة تشهد حبّنا</span>
+    <span class="tmsg">❤️ روحي معكِ يا نرجس</span>
+    <span class="tmsg">💕 مرتضى ونرجس ♾️ حب أبدي</span>
+    <span class="tmsg">🌹 أنتِ نجمتي يا نرجس</span>
+    <span class="tmsg"><b>مرتضى</b> = قلبي كله 💙</span>
+    <span class="tmsg">🌙 تحت ضوء القمر وعدتكِ</span>
+    <span class="tmsg">✨ كل نجمة تشهد حبّنا</span>
+    <span class="tmsg">❤️ روحي معكِ يا نرجس</span>
+  </div>
+</div>
+
+<script>
+/* ── STARFIELD ── */
+const cvs=document.getElementById('cvs'),ctx=cvs.getContext('2d');
+function rsz(){cvs.width=innerWidth;cvs.height=innerHeight}rsz();
+window.addEventListener('resize',rsz);
+const STARS=Array.from({length:220},()=>({
+  x:Math.random()*innerWidth,y:Math.random()*innerHeight,
+  r:Math.random()*1.8+.3,op:Math.random(),
+  spd:Math.random()*.018+.004,dir:1,
+  col:['#fff','#ffb3d9','#ffd700','#a0e0ff'][Math.floor(Math.random()*4)]
+}));
+(function draw(){
+  ctx.clearRect(0,0,cvs.width,cvs.height);
+  STARS.forEach(s=>{
+    s.op+=s.spd*s.dir;
+    if(s.op>1)s.dir=-1; if(s.op<.1)s.dir=1;
+    ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);
+    ctx.fillStyle=s.col;ctx.globalAlpha=s.op;ctx.fill();
+    ctx.globalAlpha=1;
+  });
+  requestAnimationFrame(draw);
+})();
+
+/* ── STEP DATA ── */
+const STEPS=[
+  {
+    type:'msg',
+    emojis:'😊✨💕',
+    msg:'يا نرجس... منذ اللحظة الأولى التي رأيتكِ فيها، أدركت أن قلبي وجد مكانه 💙\nأنتِ أجمل شيء حدث لي في هذا العالم.',
+    mExpr:{bubble:'😊 أنتِ دنيتي',mouth:'smile',blush:true},
+    nExpr:{bubble:'✨ واااو...',mouth:'smile',blush:true},
+    btn:'التالي ✨'
+  },
+  {
+    type:'msg',
+    emojis:'🌙⭐💫',
+    msg:'كل ليلة أنظر إلى النجوم وأبحث عن النجمة الأجمل...\nثم أتذكر أنكِ بجانبي يا نرجس، فأدرك أن النجوم كلها لا تساوي نظرة من عينيكِ 🌙',
+    mExpr:{bubble:'⭐ نجمتي',mouth:'smile',blush:false},
+    nExpr:{bubble:'🌙 يا مرتضى...',mouth:'smile',blush:true},
+    btn:'التالي 🌙'
+  },
+  {
+    type:'q',
+    emojis:'💕🤔💕',
+    msg:'يا نرجس... هل تشعرين بما أشعر به؟ هل يخفق قلبكِ مثلي حين نكون معاً؟',
+    mExpr:{bubble:'🤝 قولي نعم!',mouth:'wow',blush:true},
+    nExpr:{bubble:'🤔 هممم...',mouth:'think',blush:false},
+    yesExpr:{bubble:'💕 نعم يخفق!',mouth:'happy',blush:true},
+  },
+  {
+    type:'msg',
+    emojis:'💖💗😳',
+    msg:'قلبي يرقص فرحاً الآن! 💖\nيا نرجس، حبك يملأ كل خلية في وجودي... أنتِ الأغنية التي يغنيها روحي كل يوم 🎵',
+    mExpr:{bubble:'😳 سعيد جداً!',mouth:'happy',blush:true},
+    nExpr:{bubble:'💗 قلبي يطير!',mouth:'happy',blush:true},
+    btn:'التالي 💖'
+  },
+  {
+    type:'q',
+    emojis:'😊💍💕',
+    msg:'يا نرجس الحلوة... هل تريدين أن تكوني قصتي الأجمل إلى الأبد؟',
+    mExpr:{bubble:'💍 جاوبي!',mouth:'wow',blush:true},
+    nExpr:{bubble:'😊 ...',mouth:'think',blush:false},
+    yesExpr:{bubble:'💘 نعم للأبد!',mouth:'kiss',blush:true},
+  },
+  {
+    type:'msg',
+    emojis:'🌹⭐💙',
+    msg:'أعاهدكِ يا نرجس... بكل نجمة في السماء وبكل نبضة في قلبي\nأن أكون دائماً هنا، بجانبكِ، أحمي ابتسامتكِ وأبني معكِ أجمل الذكريات 🌹',
+    mExpr:{bubble:'🤝 وعد أبدي',mouth:'smile',blush:false},
+    nExpr:{bubble:'⭐ أثق بكَ',mouth:'smile',blush:true},
+    btn:'التالي 🌹'
+  },
+  {
+    type:'final',
+    emojis:'💍💖✨',
+    msg:'يا نرجس... السؤال الأهم والأعمق:\nهل أنتِ مستعدة لرحلة حب لا تنتهي مع مرتضى؟\nإلى الأبد... إلى ما لا نهاية؟ 💍',
+    mExpr:{bubble:'💍 إلى الأبد؟',mouth:'wow',blush:true},
+    nExpr:{bubble:'😳 ...',mouth:'think',blush:true},
+    yesExpr:{bubble:'💍 نعم! للأبد!',mouth:'kiss',blush:true},
+  }
+];
+
+/* ── STATE ── */
+let step=0,noHits=0;
+const progBar=document.getElementById('progBar');
+const mSvg=document.getElementById('mSvg'),nSvg=document.getElementById('nSvg');
+const mBubble=document.getElementById('mBubble'),nBubble=document.getElementById('nBubble');
+const mMouth=document.getElementById('mMouth'),nMouth=document.getElementById('nMouth');
+const mBlushL=document.getElementById('mBlushL'),mBlushR=document.getElementById('mBlushR');
+const nBlushL=document.getElementById('nBlushL'),nBlushR=document.getElementById('nBlushR');
+
+/* build progress dots */
+STEPS.forEach((_,i)=>{
+  const d=document.createElement('div');
+  d.className='prog-dot';d.id='dot'+i;
+  progBar.appendChild(d);
+});
+
+function updateDots(){
+  STEPS.forEach((_,i)=>{
+    const d=document.getElementById('dot'+i);
+    d.className='prog-dot'+(i<step?' done':i===step?' active':'');
+  });
+}
+
+/* ── MOUTH PATHS ── */
+const MOUTHS={
+  smile:'<path d="M46 74 Q55 80 64 74" stroke="#c0392b" stroke-width="2.5" stroke-linecap="round" fill="none"/>',
+  happy:'<path d="M43 72 Q55 84 67 72" stroke="#c0392b" stroke-width="3" stroke-linecap="round" fill="none"/><path d="M44 74 Q55 82 66 74 Q55 86 44 74" fill="#ffb3b3"/>',
+  wow:'<ellipse cx="55" cy="76" rx="8" ry="9" fill="#c0392b"/>',
+  kiss:'<ellipse cx="55" cy="75" rx="7" ry="5" fill="#e74c3c"/><circle cx="49" cy="72" r="3" fill="#ff8cb0"/><circle cx="61" cy="72" r="3" fill="#ff8cb0"/>',
+  think:'<path d="M46 75 Q55 71 64 75" stroke="#c0392b" stroke-width="2.5" stroke-linecap="round" fill="none"/>'
+};
+const MOUTHS_N={
+  smile:'<path d="M46 72 Q55 78 64 72" stroke="#c0392b" stroke-width="2.5" stroke-linecap="round" fill="none"/>',
+  happy:'<path d="M43 70 Q55 82 67 70" stroke="#c0392b" stroke-width="3" stroke-linecap="round" fill="none"/><path d="M44 72 Q55 80 66 72 Q55 84 44 72" fill="#ffb3b3"/>',
+  wow:'<ellipse cx="55" cy="74" rx="8" ry="9" fill="#c0392b"/>',
+  kiss:'<ellipse cx="55" cy="73" rx="7" ry="5" fill="#e74c3c"/><circle cx="49" cy="70" r="3" fill="#ff8cb0"/><circle cx="61" cy="70" r="3" fill="#ff8cb0"/>',
+  think:'<path d="M46 73 Q55 69 64 73" stroke="#c0392b" stroke-width="2.5" stroke-linecap="round" fill="none"/>'
+};
+
+function setExpr(who, expr, isN){
+  const bubble = who==='m'?mBubble:nBubble;
+  const mouth = who==='m'?mMouth:nMouth;
+  const blushL = who==='m'?mBlushL:nBlushL;
+  const blushR = who==='m'?mBlushR:nBlushR;
+  const svg = who==='m'?mSvg:nSvg;
+  const mp = isN?MOUTHS_N:MOUTHS;
+
+  bubble.textContent = expr.bubble;
+  bubble.classList.add('show');
+  setTimeout(()=>bubble.classList.remove('show'), 3500);
+
+  mouth.innerHTML = mp[expr.mouth]||mp.smile;
+  blushL.style.opacity = expr.blush?'0.7':'0';
+  blushR.style.opacity = expr.blush?'0.7':'0';
+
+  svg.classList.remove('bounce','shake');
+  void svg.offsetWidth;
+  svg.classList.add('bounce');
+}
+
+function showBubble(who, text, delay=600){
+  const b = who==='m'?mBubble:nBubble;
+  setTimeout(()=>{
+    b.textContent=text;b.classList.add('show');
+    setTimeout(()=>b.classList.remove('show'),2800);
+  },delay);
+}
+
+/* ── RENDER STEP ── */
+function render(){
+  updateDots();
+  const s=STEPS[step];
+  document.getElementById('emojis').textContent=s.emojis;
+  document.getElementById('msg').textContent=s.msg;
+  const btns=document.getElementById('btns');
+  btns.innerHTML='';
+
+  if(s.type==='msg'){
+    const b=document.createElement('button');
+    b.className='btn btn-next';b.textContent=s.btn;
+    b.onclick=()=>{advance()};
+    btns.appendChild(b);
+    setTimeout(()=>setExpr('m',s.mExpr,false),300);
+    setTimeout(()=>setExpr('n',s.nExpr,true),700);
+  }
+  else if(s.type==='q'||s.type==='final'){
+    // YES
+    const yBtn=document.createElement('button');
+    yBtn.className='btn btn-yes';yBtn.textContent='💖 نعم!';
+    yBtn.onclick=()=>{
+      setExpr('m',{bubble:'🥳 ياaaaي!',mouth:'happy',blush:true},false);
+      setExpr('n',s.yesExpr,true);
+      spawnHearts(yBtn);
+      setTimeout(()=>{
+        if(s.type==='final') showFinal();
+        else advance();
+      },1200);
+    };
+
+    // NO (runner)
+    const nBtn=document.createElement('button');
+    nBtn.className='btn btn-no';nBtn.id='noBtn';
+    nBtn.textContent='لا 🚫';
+    nBtn.style.position='absolute';
+    nBtn.addEventListener('mouseover',runAway);
+    nBtn.addEventListener('touchstart',runAway,{passive:true});
+    btns.style.position='relative';btns.style.height='60px';
+    btns.appendChild(yBtn);btns.appendChild(nBtn);
+
+    // initial position
+    nBtn.style.left='60%';nBtn.style.top='0';
+
+    setTimeout(()=>setExpr('m',s.mExpr,false),300);
+    setTimeout(()=>setExpr('n',s.nExpr,true),700);
+  }
+}
+
+function runAway(){
+  const nb=document.getElementById('noBtn');
+  if(!nb)return;
+  noHits++;
+  const area=document.getElementById('btns');
+  const w=area.offsetWidth-90, h=50;
+  let nx=Math.random()*w, ny=Math.random()*h;
+  nb.style.left=nx+'px';nb.style.top=ny+'px';
+
+  if(noHits===1){
+    setExpr('m',{bubble:'😂 هرب الزر!',mouth:'happy',blush:false},false);
+    setExpr('n',{bubble:'😳 ماذا؟!',mouth:'wow',blush:true},true);
+  } else if(noHits===2){
+    setExpr('m',{bubble:'🏃 يهرب منكِ!',mouth:'happy',blush:true},false);
+  } else if(noHits>=3){
+    nb.style.display='none';
+    setExpr('m',{bubble:'💙 لا يوجد "لا"!',mouth:'happy',blush:true},false);
+    setExpr('n',{bubble:'😂 حسناً حسناً!',mouth:'happy',blush:true},true);
+  }
+}
+
+function advance(){
+  step++;
+  if(step>=STEPS.length){showFinal();return;}
+  noHits=0;
+  render();
+}
+
+/* ── FINAL SCREEN ── */
+function showFinal(){
+  step=STEPS.length;updateDots();
+  document.getElementById('emojis').textContent='💍💖💍';
+  document.getElementById('msg').innerHTML='';
+  document.getElementById('btns').innerHTML='';
+  document.getElementById('card').innerHTML=`
+    <div class="final">
+      <div class="final-emoji">💍</div>
+      <div class="final-title">مرتضى ❤️ نرجس</div>
+      <div class="final-chars">
+        <svg width="80" height="140" viewBox="0 0 110 190" fill="none" style="filter:drop-shadow(0 0 16px #00cfff)">
+          <rect x="30" y="148" width="20" height="38" rx="9" fill="#0088bb"/>
+          <rect x="60" y="148" width="20" height="38" rx="9" fill="#0088bb"/>
+          <ellipse cx="40" cy="186" rx="14" ry="6" fill="#004466"/>
+          <ellipse cx="70" cy="186" rx="14" ry="6" fill="#004466"/>
+          <rect x="22" y="88" width="66" height="68" rx="18" fill="#0099cc"/>
+          <rect x="4" y="92" width="20" height="52" rx="10" fill="#0099cc"/>
+          <rect x="86" y="92" width="20" height="52" rx="10" fill="#0099cc"/>
+          <rect x="44" y="78" width="22" height="16" rx="6" fill="#ffe0b8"/>
+          <ellipse cx="55" cy="60" rx="38" ry="40" fill="#ffe0b8"/>
+          <ellipse cx="55" cy="28" rx="36" ry="22" fill="#1a0a00"/>
+          <rect x="19" y="22" width="14" height="30" rx="7" fill="#1a0a00"/>
+          <rect x="77" y="22" width="14" height="30" rx="7" fill="#1a0a00"/>
+          <ellipse cx="40" cy="60" rx="9" ry="11" fill="#00cfff"/>
+          <ellipse cx="40" cy="59" rx="5" ry="6" fill="#004466"/>
+          <circle cx="42" cy="56" r="2.5" fill="white"/>
+          <ellipse cx="70" cy="60" rx="9" ry="11" fill="#00cfff"/>
+          <ellipse cx="70" cy="59" rx="5" ry="6" fill="#004466"/>
+          <circle cx="72" cy="56" r="2.5" fill="white"/>
+          <ellipse cx="28" cy="68" rx="9" ry="5" fill="#ff8cb0" opacity=".7"/>
+          <ellipse cx="82" cy="68" rx="9" ry="5" fill="#ff8cb0" opacity=".7"/>
+          <path d="M43 72 Q55 84 67 72" stroke="#c0392b" stroke-width="3" stroke-linecap="round" fill="none"/>
+          <path d="M44 74 Q55 82 66 74 Q55 86 44 74" fill="#ffb3b3"/>
+        </svg>
+        <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px">
+          <div style="font-size:2.5rem;animation:hbeat 1s ease-in-out infinite">💍</div>
+          <div style="font-size:1.8rem;animation:hbeat 1s ease-in-out infinite;animation-delay:.3s">❤️</div>
+          <div style="font-size:2.5rem;animation:hbeat 1s ease-in-out infinite;animation-delay:.6s">💍</div>
+        </div>
+        <svg width="80" height="140" viewBox="0 0 110 190" fill="none" style="filter:drop-shadow(0 0 16px #ff5fa0)">
+          <rect x="30" y="148" width="20" height="32" rx="9" fill="#cc1a6e"/>
+          <rect x="60" y="148" width="20" height="32" rx="9" fill="#cc1a6e"/>
+          <ellipse cx="40" cy="180" rx="14" ry="7" fill="#ff5fa0"/>
+          <ellipse cx="70" cy="180" rx="14" ry="7" fill="#ff5fa0"/>
+          <path d="M20 130 Q55 155 90 130 L88 156 Q55 172 22 156 Z" fill="#e91e8c"/>
+          <rect x="24" y="88" width="62" height="52" rx="16" fill="#ff5fa0"/>
+          <rect x="5" y="92" width="20" height="46" rx="10" fill="#ff5fa0"/>
+          <rect x="85" y="92" width="20" height="46" rx="10" fill="#ff5fa0"/>
+          <rect x="44" y="78" width="22" height="16" rx="6" fill="#ffe0c8"/>
+          <ellipse cx="55" cy="58" rx="38" ry="40" fill="#ffe0c8"/>
+          <ellipse cx="55" cy="26" rx="39" ry="24" fill="#4a003a"/>
+          <rect x="17" y="20" width="14" height="55" rx="7" fill="#4a003a"/>
+          <rect x="79" y="20" width="14" height="55" rx="7" fill="#4a003a"/>
+          <ellipse cx="55" cy="22" rx="20" ry="6" fill="#ff5fa0" opacity=".7"/>
+          <circle cx="55" cy="16" r="8" fill="#ff5fa0"/>
+          <ellipse cx="40" cy="58" rx="9" ry="11" fill="#ff5fa0"/>
+          <ellipse cx="40" cy="57" rx="5" ry="6" fill="#6b0047"/>
+          <circle cx="42" cy="54" r="2.5" fill="white"/>
+          <ellipse cx="70" cy="58" rx="9" ry="11" fill="#ff5fa0"/>
+          <ellipse cx="70" cy="57" rx="5" ry="6" fill="#6b0047"/>
+          <circle cx="72" cy="54" r="2.5" fill="white"/>
+          <ellipse cx="28" cy="67" rx="9" ry="5" fill="#ff5fa0" opacity=".8"/>
+          <ellipse cx="82" cy="67" rx="9" ry="5" fill="#ff5fa0" opacity=".8"/>
+          <path d="M43 70 Q55 82 67 70" stroke="#c0392b" stroke-width="3" stroke-linecap="round" fill="none"/>
+          <path d="M44 72 Q55 80 66 72 Q55 84 44 72" fill="#ffb3b3"/>
+          <ellipse cx="55" cy="73" rx="7" ry="5" fill="#e74c3c"/>
+        </svg>
+      </div>
+      <div class="final-msg">
+        يا نرجس الحلوة...<br>
+        أنتِ وعدي وحلمي وقصتي الأجمل 💙<br>
+        مرتضى يحبكِ إلى ما لا نهاية ❤️<br>
+        ✨ إلى الأبد... وما بعد الأبد ✨
+      </div>
+      <button class="btn btn-yes" onclick="restart()" style="margin-top:4px">🔄 من البداية</button>
+    </div>
+  `;
+
+  // CONFETTI!
+  launchConfetti();
+  setExpr('m',{bubble:'💍 إلى الأبد!',mouth:'happy',blush:true},false);
+  setExpr('n',{bubble:'💖 نعم! للأبد!',mouth:'kiss',blush:true},true);
+}
+
+function restart(){
+  step=0;noHits=0;
+  document.getElementById('card').innerHTML=`
+    <div class="emojis" id="emojis"></div>
+    <div class="msg" id="msg"></div>
+    <div class="btns" id="btns"></div>
+  `;
+  render();
+}
+
+/* ── CONFETTI ── */
+function launchConfetti(){
+  const items=['💖','❤️','💕','💗','💘','⭐','✨','💫','🌹','💍','🌟'];
+  const colors=['#ff5fa0','#ffd700','#00cfff','#ff85bc','#a0e0ff','#ffe066'];
+  for(let i=0;i<60;i++){
+    setTimeout(()=>{
+      const el=document.createElement('div');
+      el.className='conf';
+      const isEmoji=Math.random()>.45;
+      if(isEmoji){
+        el.textContent=items[Math.floor(Math.random()*items.length)];
+      } else {
+        el.style.width=el.style.height=(Math.random()*12+6)+'px';
+        el.style.background=colors[Math.floor(Math.random()*colors.length)];
+        el.style.borderRadius=Math.random()>.5?'50%':'3px';
+        el.textContent='';
+      }
+      el.style.left=Math.random()*100+'vw';
+      el.style.top='-30px';
+      const dur=Math.random()*3+2;
+      el.style.animationDuration=dur+'s';
+      el.style.animationDelay=(Math.random()*.5)+'s';
+      document.body.appendChild(el);
+      setTimeout(()=>el.remove(),(dur+1)*1000);
+    },i*80);
+  }
+}
+
+/* ── HEART BURST ── */
+function spawnHearts(btn){
+  const r=btn.getBoundingClientRect();
+  ['💖','❤️','✨','💕','⭐'].forEach((e,i)=>{
+    setTimeout(()=>{
+      const sp=document.createElement('div');
+      sp.className='conf';sp.textContent=e;
+      sp.style.left=(r.left+r.width/2+(Math.random()-.5)*80)+'px';
+      sp.style.top=(r.top+(Math.random()-.5)*40)+'px';
+      sp.style.fontSize=(Math.random()*1.5+1)+'rem';
+      sp.style.animationDuration='.9s';
+      document.body.appendChild(sp);
+      setTimeout(()=>sp.remove(),1200);
+    },i*80);
+  });
+}
+
+/* ── SPARKLE ON CLICK ── */
+document.addEventListener('click',e=>{
+  ['✨','💖','⭐','💫'].forEach((s,i)=>{
+    setTimeout(()=>{
+      const el=document.createElement('div');
+      el.className='conf';el.textContent=s;
+      el.style.left=(e.clientX+(Math.random()-.5)*50)+'px';
+      el.style.top=(e.clientY+(Math.random()-.5)*50)+'px';
+      el.style.fontSize='1.2rem';
+      el.style.animationDuration='.8s';
+      document.body.appendChild(el);
+      setTimeout(()=>el.remove(),900);
+    },i*60);
+  });
+});
+
+/* ── START ── */
+render();
+</script>
+</body>
+</html>
